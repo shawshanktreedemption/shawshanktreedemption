@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Shawshank Tree-demption LLC — Rooted in safety. Built on trust. Tree trimming & pruning, tree removals, and emergency tree services across Waller, Grimes, and Montgomery counties." />
+  <title>Shawshank Tree-demption LLC | Tree Service</title>
+
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.08);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.72);
+      --muted2: rgba(255,255,255,0.60);
+      --border: rgba(255,255,255,0.12);
+      --accent: #22c55e;    /* green */
+      --accent2:#60a5fa;    /* blue */
+      --warn: #f59e0b;      /* amber */
+      --shadow: 0 12px 40px rgba(0,0,0,0.45);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% 10%, rgba(34,197,94,0.16), transparent 60%),
+        radial-gradient(900px 520px at 85% 20%, rgba(96,165,250,0.14), transparent 60%),
+        radial-gradient(900px 700px at 50% 110%, rgba(34,197,94,0.10), transparent 55%),
+        linear-gradient(180deg, #070a0f 0%, var(--bg) 60%, #070a0f 100%);
+      line-height: 1.5;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 18px; }
+    .skip{
+      position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden;
+    }
+    .skip:focus{
+      left: 18px; top: 18px; width:auto; height:auto;
+      padding: 10px 12px; border-radius: 10px;
+      background: #111827; border: 1px solid var(--border);
+      z-index: 9999;
+    }
+
+    /* Top bar */
+    .topbar{
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(8,12,18,0.55);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner{
+      max-width: var(--max); margin: 0 auto;
+      padding: 10px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap: 12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap: 10px;
+      min-width: 220px;
+    }
+    .logo{
+      width: 38px; height: 38px; border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(34,197,94,0.95), rgba(34,197,94,0.25) 60%, transparent 61%),
+        radial-gradient(circle at 70% 65%, rgba(96,165,250,0.75), rgba(96,165,250,0.2) 55%, transparent 56%),
+        linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      position: relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.25), transparent 55%);
+      transform: rotate(18deg);
+      opacity: .55;
+    }
+    .brand h1{
+      font-size: 14px; margin:0;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+    .brand .tag{
+      font-size: 12px; margin: 2px 0 0;
+      color: var(--muted);
+    }
+    nav{
+      display:flex; align-items:center; gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .navlink{
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+    }
+    .navlink:hover, .navlink:focus{
+      color: var(--text);
+      border-color: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      outline: none;
+    }
+
+    /* Buttons */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-weight: 650;
+      letter-spacing: 0.2px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.18); }
+    .btn:active{ transform: translateY(0px); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(34,197,94,0.95), rgba(34,197,94,0.55));
+      border-color: rgba(34,197,94,0.65);
+      color: #07110b;
+      box-shadow: 0 12px 30px rgba(34,197,94,0.18);
+    }
+    .btn.primary:hover{ background: linear-gradient(135deg, rgba(34,197,94,1), rgba(34,197,94,0.62)); }
+    .btn.secondary{
+      background: linear-gradient(135deg, rgba(96,165,250,0.95), rgba(96,165,250,0.45));
+      border-color: rgba(96,165,250,0.65);
+      color: #071017;
+      box-shadow: 0 12px 30px rgba(96,165,250,0.18);
+    }
+    .btn.small{ padding: 10px 12px; border-radius: 12px; font-size: 13px; }
+    .btn.ghost{ background: rgba(255,255,255,0.05); }
+    .btn:focus{ outline: 2px solid rgba(96,165,250,0.45); outline-offset: 2px; }
+    .pill{
+      display:inline-flex; align-items:center; gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Hero */
+    .hero{
+      padding: 36px 0 16px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius2);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(700px 260px at 30% 0%, rgba(34,197,94,0.25), transparent 55%),
+        radial-gradient(700px 260px at 75% 10%, rgba(96,165,250,0.20), transparent 55%);
+      pointer-events:none;
+      opacity: 0.8;
+    }
+    .hero-card > *{ position: relative; z-index: 1; }
+
+    .kicker{
+      display:flex; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .hero h2{
+      margin: 6px 0 8px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.6px;
+    }
+    .hero p{
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 62ch;
+    }
+    .cta-row{
+      display:flex; gap: 12px; flex-wrap: wrap; align-items:center;
+      margin-top: 16px;
+    }
+    .meta-row{
+      margin-top: 14px;
+      display:flex; gap: 10px; flex-wrap: wrap; align-items:center;
+      color: var(--muted2);
+      font-size: 13px;
+    }
+    .meta-row a{
+      text-decoration: underline;
+      text-decoration-color: rgba(255,255,255,0.25);
+      text-underline-offset: 3px;
+    }
+
+    /* Sidebar card */
+    .side-card{
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius2);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .side-card h3{ margin: 0; font-size: 16px; }
+    .side-card p{ margin: 0; color: var(--muted); font-size: 14px; }
+    .contact-box{
+      background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .contact-line{
+      display:flex; justify-content: space-between; gap: 10px; align-items:center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+    }
+    .contact-line:last-child{ border-bottom: 0; padding-bottom: 0; }
+    .contact-label{ color: var(--muted2); font-size: 12px; }
+    .contact-value{ font-weight: 700; letter-spacing: 0.2px; }
+    .copy-btn{
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 12px;
+    }
+
+    /* Sections */
+    section{
+      margin-top: 18px;
+    }
+    .section-card{
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius2);
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.30);
+    }
+    .section-head{
+      display:flex; align-items:flex-end; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .section-head h3{ margin:0; font-size: 18px; letter-spacing: -0.2px; }
+    .section-head .sub{ margin:0; color: var(--muted); font-size: 13px; }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .tile{
+      background: rgba(0,0,0,0.20);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-height: 120px;
+    }
+    .tile h4{ margin: 0 0 6px; font-size: 15px; }
+    .tile p{ margin: 0; color: var(--muted); font-size: 13px; }
+    .icon{
+      width: 34px; height: 34px; border-radius: 12px;
+      display:inline-flex; align-items:center; justify-content:center;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    /* Service area */
+    .area{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .list{
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .note{
+      margin-top: 10px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(245,158,11,0.35);
+      background: rgba(245,158,11,0.10);
+      color: rgba(255,255,255,0.86);
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer{
+      margin: 22px 0 10px;
+      color: var(--muted2);
+      font-size: 12px;
+      text-align:center;
+    }
+    .footlinks{
+      display:flex; gap: 10px; justify-content:center; flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .footlinks a{
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.04);
+    }
+    .footlinks a:hover{ color: var(--text); background: rgba(255,255,255,0.06); }
+
+    /* Mobile */
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .area{ grid-template-columns: 1fr; }
+      .brand{ min-width: unset; }
+      nav{ display:none; } /* keep it simple on small screens */
+    }
+
+    /* Print */
+    @media print{
+      .topbar, .cta-row, .footlinks, .copy-btn{ display:none !important; }
+      body{ background: #fff; color:#111; }
+      .hero-card, .side-card, .section-card, .tile, .contact-box{ box-shadow:none; }
+      a{ text-decoration: none; color: inherit; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="Shawshank Tree-demption LLC">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Shawshank Tree-demption LLC</h1>
+          <div class="tag">Rooted in safety. Built on trust.</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <a class="navlink" href="#services">Services</a>
+        <a class="navlink" href="#area">Service Area</a>
+        <a class="navlink" href="#estimate">Free Estimate</a>
+        <a class="navlink" href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn primary small" href="tel:+12818024933" aria-label="Call Shawshank Tree-demption LLC now">
+        📞 Call Now
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- HERO -->
+    <section class="hero" aria-label="Intro">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="kicker">
+            <span class="pill">🌳 Tree Service</span>
+            <span class="pill">⚡ Emergency Response</span>
+            <span class="pill">🛡️ Safety-First</span>
+          </div>
+
+          <h2>
+            Safe, reliable tree work—done right the first time.
+          </h2>
+          <p>
+            Shawshank Tree-demption LLC provides tree trimming &amp; pruning, tree removals, and emergency tree services
+            across Waller, Grimes, and Montgomery counties.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn primary" href="tel:+12818024933">📞 Call 281-802-4933</a>
+
+            <!-- Replace the # with your Jotform booking link when ready -->
+            <a class="btn secondary" id="estimateLink" href="#" target="_blank" rel="noopener">
+              📝 Request a Free Estimate
+            </a>
+
+            <button class="btn ghost" id="shareBtn" type="button" title="Share this page">
+              🔗 Share
+            </button>
+          </div>
+
+          <div class="meta-row">
+            <span>Fast scheduling • Clear communication • Respect for your property</span>
+          </div>
+        </div>
+
+        <!-- SIDE CARD -->
+        <aside class="side-card" id="contact" aria-label="Contact card">
+          <h3>Contact</h3>
+          <p>Tap to call, copy the number, or add your estimate link.</p>
+
+          <div class="contact-box" role="group" aria-label="Contact details">
+            <div class="contact-line">
+              <div>
+                <div class="contact-label">Phone</div>
+                <div class="contact-value">
+                  <a href="tel:+12818024933">281-802-4933</a>
+                </div>
+              </div>
+              <button class="btn small copy-btn" type="button" id="copyPhone">Copy</button>
+            </div>
+
+            <div class="contact-line">
+              <div>
+                <div class="contact-label">Free Estimate Link</div>
+                <div class="contact-value" id="estimateStatus">Not added yet</div>
+              </div>
+              <button class="btn small copy-btn" type="button" id="setEstimate">
+                Add Link
+              </button>
+            </div>
+          </div>
+
+          <div class="note">
+            <strong>Emergency?</strong> If a tree has fallen or is at immediate risk, call now and we’ll respond as quickly as possible.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-label="Services">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h3>Services</h3>
+            <p class="sub">Professional, safety-first work for homes and businesses.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="tile">
+            <div class="icon" aria-hidden="true">✂️</div>
+            <h4>Tree Trimming &amp; Pruning</h4>
+            <p>
+              Improve tree health, clear structures, reduce hazards, and keep your property looking its best.
+            </p>
+          </div>
+
+          <div class="tile">
+            <div class="icon" aria-hidden="true">🪓</div>
+            <h4>Tree Removals</h4>
+            <p>
+              Safe removal for dead, damaged, leaning, or unwanted trees—planned carefully to protect your home and yard.
+            </p>
+          </div>
+
+          <div class="tile">
+            <div class="icon" aria-hidden="true">⚡</div>
+            <h4>Emergency Tree Services</h4>
+            <p>
+              Storm damage, fallen limbs, or urgent hazards—call and we’ll help you get the situation stabilized fast.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE AREA -->
+    <section id="area" aria-label="Service Area">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h3>Service Area</h3>
+            <p class="sub">Proudly serving nearby counties with transparent travel fees when applicable.</p>
+          </div>
+        </div>
+
+        <div class="area">
+          <div class="tile">
+            <div class="icon" aria-hidden="true">📍</div>
+            <h4>Primary Coverage</h4>
+            <ul class="list">
+              <li>Waller County</li>
+              <li>Grimes County</li>
+              <li>Montgomery County</li>
+            </ul>
+          </div>
+
+          <div class="tile">
+            <div class="icon" aria-hidden="true">🧾</div>
+            <h4>Travel Fees Apply</h4>
+            <ul class="list">
+              <li>Washington County</li>
+              <li>Brazos County</li>
+              <li>Harris County</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note">
+          Travel fees (when needed) are discussed up front—no surprises.
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE ESTIMATE -->
+    <section id="estimate" aria-label="Free Estimate">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h3>Request a Free Estimate</h3>
+            <p class="sub">Quickest option: call now. Prefer online? Add your Jotform link in one tap.</p>
+          </div>
+          <div>
+            <a class="btn primary" href="tel:+12818024933">📞 Call 281-802-4933</a>
+          </div>
+        </div>
+
+        <div class="tile" style="min-height:auto;">
+          <h4 style="margin:0 0 6px;">Online booking link</h4>
+          <p style="margin:0 0 12px; color: var(--muted);">
+            Click “Add Link” and paste your Jotform estimate/booking URL. This page will remember it on this device.
+          </p>
+
+          <div class="cta-row" style="margin-top:0;">
+            <button class="btn secondary" type="button" id="setEstimate2">📝 Add / Update Estimate Link</button>
+            <button class="btn ghost" type="button" id="clearEstimate">🧹 Clear Saved Link</button>
+          </div>
+
+          <p id="savedLinkPreview" style="margin:12px 0 0; color: var(--muted2); font-size: 13px;">
+            Saved link: <em>none</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer aria-label="Footer">
+      <div>
+        <strong>Shawshank Tree-demption LLC</strong> • Rooted in safety. Built on trust.
+      </div>
+      <div class="footlinks" aria-label="Quick actions">
+        <a href="tel:+12818024933">Call</a>
+        <a href="#services">Services</a>
+        <a href="#area">Service Area</a>
+        <a href="#estimate">Free Estimate</a>
+      </div>
+      <div style="margin-top:10px;">
+        © <span id="year"></span> Shawshank Tree-demption LLC. All rights reserved.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const PHONE = "281-802-4933";
+      const STORAGE_KEY = "shawshank_estimate_link_v1";
+
+      const estimateLink = document.getElementById("estimateLink");
+      const estimateStatus = document.getElementById("estimateStatus");
+      const savedLinkPreview = document.getElementById("savedLinkPreview");
+
+      const setEstimateButtons = [
+        document.getElementById("setEstimate"),
+        document.getElementById("setEstimate2")
+      ].filter(Boolean);
+
+      const clearEstimateBtn = document.getElementById("clearEstimate");
+      const copyPhoneBtn = document.getElementById("copyPhone");
+      const shareBtn = document.getElementById("shareBtn");
+
+      // Year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      function normalizeUrl(url) {
+        const u = (url || "").trim();
+        if (!u) return "";
+        // If they paste without scheme, assume https
+        if (!/^https?:\/\//i.test(u)) return "https://" + u;
+        return u;
+      }
+
+      function setEstimateLink(url) {
+        const clean = normalizeUrl(url);
+        if (!clean) return false;
+        localStorage.setItem(STORAGE_KEY, clean);
+        applyEstimateLink(clean);
+        return true;
+      }
+
+      function clearEstimateLink() {
+        localStorage.removeItem(STORAGE_KEY);
+        applyEstimateLink("");
+      }
+
+      function applyEstimateLink(url) {
+        const has = !!url;
+        estimateLink.href = has ? url : "#";
+        estimateLink.style.opacity = has ? "1" : "0.7";
+        estimateLink.style.pointerEvents = has ? "auto" : "none";
+        estimateStatus.textContent = has ? "Added" : "Not added yet";
+        savedLinkPreview.innerHTML = has
+          ? 'Saved link: <a href="' + url + '" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">' + url + "</a>"
+          : "Saved link: <em>none</em>";
+      }
+
+      // Load saved estimate link
+      const saved = localStorage.getItem(STORAGE_KEY) || "";
+      applyEstimateLink(saved);
+
+      // Prompt to set link
+      function promptForLink() {
+        const current = localStorage.getItem(STORAGE_KEY) || "";
+        const msg = "Paste your Jotform estimate/booking link here:\n\nExample: https://form.jotform.com/yourformid";
+        const input = prompt(msg, current);
+        if (input === null) return; // cancelled
+        const ok = setEstimateLink(input);
+        if (!ok) alert("No link saved. Please paste a valid URL.");
+      }
+
+      setEstimateButtons.forEach(btn => {
+        btn.addEventListener("click", promptForLink);
+      });
+
+      clearEstimateBtn.addEventListener("click", () => {
+        const sure = confirm("Clear the saved estimate link on this device?");
+        if (sure) clearEstimateLink();
+      });
+
+      // Copy phone
+      copyPhoneBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(PHONE);
+          copyPhoneBtn.textContent = "Copied!";
+          setTimeout(() => (copyPhoneBtn.textContent = "Copy"), 1200);
+        } catch (e) {
+          alert("Copy failed. You can manually copy: " + PHONE);
+        }
+      });
+
+      // Share
+      shareBtn.addEventListener("click", async () => {
+        const data = {
+          title: "Shawshank Tree-demption LLC",
+          text: "Shawshank Tree-demption LLC — Rooted in safety. Built on trust.",
+          url: location.href
+        };
+        try {
+          if (navigator.share) {
+            await navigator.share(data);
+          } else {
+            await navigator.clipboard.writeText(location.href);
+            alert("Link copied to clipboard!");
+          }
+        } catch (e) {
+          // user canceled or share failed; do nothing
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
